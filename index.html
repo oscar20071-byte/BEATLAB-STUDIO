@@ -60,9 +60,9 @@ function makeBeat(){
   if(sparse&&p%4!==0)hat=false;
   drums.push({kick,snare,hat,openHat});
   const chord=prog[bar%4],degree=$rand(scale),leadChance=genre==='house'||genre==='techno'?.18:genre==='boombap'||genre==='lofi'?.2:.13;
-  const lead=(p%4===0||(!sparse&&Math.random()<leadChance))?root+chord+degree+(Math.random()>.7?12:0):null;
+  const lead=(p%4===0||(!sparse&&Math.random()<leadChance))?chord+degree+(Math.random()>.7?12:0):null;
   melody.push(section==='intro'&&bar<2&&p%4!==0?null:lead);
-  bass.push((p===0||p===(genre==='dembow'?6:8)||genre==='house'&&p%4===0)?root+chord-12:null);
+  bass.push((p===0||p===(genre==='dembow'?6:8)||genre==='house'&&p%4===0)?chord-12:null);
  }
  return {genre,mood,bpm,seconds,root,bars,step,drums,melody,bass,sections,form,variation,seed:Math.floor(Math.random()*900000+100000)};
 }
