@@ -141,7 +141,7 @@ async function renderWav(b){
  return new Blob([buffer],{type:'audio/wav'});
 }
 $('bpm').addEventListener('input',e=>{$('bpmVal').textContent=e.target.value;$('statBpm').textContent=e.target.value});
-$('generate').addEventListener('click',()=>{stop();generated=makeBeat();updateUI(generated);$('play').disabled=false;$('download').disabled=false;$('generate').textContent='✦ GENERAR OTRO BEAT'});
+$('generate').addEventListener('click',async()=>{stop();generated=makeBeat();updateUI(generated);$('play').disabled=false;$('download').disabled=false;$('generate').textContent='✦ GENERAR OTRO BEAT';await play()});
 $('play').addEventListener('click',play);$('stop').addEventListener('click',stop);
 $('download').addEventListener('click',async()=>{
  if(!generated)return;const btn=$('download');btn.disabled=true;btn.textContent='Renderizando instrumental…';$('state').textContent='● PREPARANDO ARCHIVO WAV';
