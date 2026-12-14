@@ -1,0 +1,9 @@
+{
+  "name": "BEATLAB AI",
+  "short_name": "BEATLAB",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090912",
+  "theme_color": "#090912",
+  "description": "Generador procedural de instrumentales originales."
+}
